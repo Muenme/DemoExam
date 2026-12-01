@@ -34,7 +34,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     static public List<Product> productsDb0 = ProductsList();
 
-    [ObservableProperty] public string selectedCost = "";
+    [ObservableProperty] public object? selectedCost;
     [ObservableProperty] public string search;
 
     public MainViewModel() //по умолчанию открывается Home
@@ -158,9 +158,11 @@ public partial class MainViewModel : ViewModelBase
         Auth = false;
     }
 
-    partial void OnSelectedCostChanged(string value)
+    partial void OnSelectedCostChanged(object? value)
     {
-        switch (value)
+        ComboBoxItem aoaoaoa = SelectedCost as ComboBoxItem;
+
+        switch (aoaoaoa.Content)
         {
             case "По возрастанию":
                 ProductsDb = ProductsDb.OrderBy(x => x.Price).ToList();
@@ -168,6 +170,10 @@ public partial class MainViewModel : ViewModelBase
             case "По убыванию":
                 ProductsDb = ProductsDb.OrderByDescending(x => x.Price).ToList();
                 break;
+            case "Без фильтра":
+                ProductsDb = ProductsDb0;
+                break;
+
         }
 
     }

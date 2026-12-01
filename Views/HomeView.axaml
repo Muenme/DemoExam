@@ -54,8 +54,9 @@
                         SelectedItem="{Binding SelectedCost}"
                         PlaceholderText="По цене"
                         Margin="10,0,10,0">
-                        <ComboBoxItem>По возрастанию</ComboBoxItem>
-                        <ComboBoxItem>По убыванию</ComboBoxItem>                    
+                        <ComboBoxItem Content="Без фильтра"></ComboBoxItem> 
+                        <ComboBoxItem Content="По возрастанию"></ComboBoxItem>
+                        <ComboBoxItem Content="По убыванию"></ComboBoxItem>                    
                     </ComboBox>
                     <ComboBox Grid.Column="1"
                         Margin="10,0,10,0">

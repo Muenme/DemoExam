@@ -31,7 +31,11 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]//лист продуктов с подгрузкой нужных таблиц
     static public List<Product> productsDb = ProductsList();
 
-    [ObservableProperty] public string? selectedCost;
+    [ObservableProperty]
+    static public List<Product> productsDb0 = ProductsList();
+
+    [ObservableProperty] public string selectedCost = "";
+    [ObservableProperty] public string search;
 
     public MainViewModel() //по умолчанию открывается Home
     {
@@ -66,23 +70,6 @@ public partial class MainViewModel : ViewModelBase
         ProductTotal(products);
         return products;
     }
-
-    static private void UpdateProduct(string? value) 
-    {
-        var res = productsDb.AsEnumerable();
-        if (value is not null)
-        {
-            if (String.Equals(value, "По возрастанию"))
-            {
-                productsDb.OrderBy(x => x.Price);
-            }
-            if (String.Equals(value, "По убыванию"))
-            {
-                productsDb.OrderByDescending(x => x.Price);
-            }
-        }
-
-    } 
 
     static private void ProductCount(List<Product> products) //заполнение количества
     {
@@ -170,8 +157,25 @@ public partial class MainViewModel : ViewModelBase
         user = null;
         Auth = false;
     }
-    partial void OnSelectedCostChanged(string? value)
+
+    partial void OnSelectedCostChanged(string value)
     {
-        UpdateProduct(value);
+        switch (value)
+        {
+            case "По возрастанию":
+                ProductsDb = ProductsDb.OrderBy(x => x.Price).ToList();
+                break;
+            case "По убыванию":
+                ProductsDb = ProductsDb.OrderByDescending(x => x.Price).ToList();
+                break;
+        }
+
+    }
+
+    partial void OnSearchChanged(string value)
+    {
+        ProductsDb = ProductsDb0;
+
+        ProductsDb = ProductsDb.Where(x => x.Name.Contains(value) || x.Description.Contains(value)).ToList();
     }
 }

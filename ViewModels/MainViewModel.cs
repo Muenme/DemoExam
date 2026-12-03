@@ -34,7 +34,11 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     static public List<Product> productsDb0 = ProductsList();
 
+    [ObservableProperty]
+    static public List<Category> categories = CategoryList();
+
     [ObservableProperty] public object? selectedCost;
+    [ObservableProperty] public object? selectedCategory;
     [ObservableProperty] public string search;
 
     public MainViewModel() //по умолчанию открывается Home
@@ -69,6 +73,13 @@ public partial class MainViewModel : ViewModelBase
         ProductPrice(products);
         ProductTotal(products);
         return products;
+    }
+    static private List<Category> CategoryList() //подгрузка данных категорий
+    {
+        List<Category> categories = db.Categories
+            .ToList();
+        categories.Insert(0, new Category { IdCategory = 0, Name = "Без категории" });
+        return categories;
     }
 
     static private void ProductCount(List<Product> products) //заполнение количества
@@ -175,6 +186,30 @@ public partial class MainViewModel : ViewModelBase
                 break;
 
         }
+
+    }
+    partial void OnSelectedCategoryChanged(object? value)
+    {
+        ProductsDb = ProductsDb0;
+
+        Category item = SelectedCategory as Category;
+        switch (item.Name) 
+        {
+            case "Детская обувь":
+                ProductsDb = ProductsDb.Where(x => x.IdCategoryNavigation.Name == "Детская обувь").ToList();
+                break;
+            case "Женская обувь":
+                ProductsDb = ProductsDb.Where(x => x.IdCategoryNavigation.Name == "Женская обувь").ToList();
+                break;
+            case "Мужская обувь":
+                ProductsDb = ProductsDb.Where(x => x.IdCategoryNavigation.Name == "Мужская обувь").ToList();
+                break;
+            case "Без категории":
+                ProductsDb = ProductsDb0;
+                break;
+
+        }
+        
 
     }
 

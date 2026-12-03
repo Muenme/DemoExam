@@ -59,8 +59,15 @@
                         <ComboBoxItem Content="По убыванию"></ComboBoxItem>                    
                     </ComboBox>
                     <ComboBox Grid.Column="1"
-                        Margin="10,0,10,0">
-                    
+                        Margin="10,0,10,0"
+                        ItemsSource="{Binding Categories}"
+                        SelectedItem="{Binding SelectedCategory}"
+                        PlaceholderText="Категории">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}"/>
+                            </DataTemplate>                                      
+                        </ComboBox.ItemTemplate>
                     </ComboBox>
                     <TextBox Grid.Column="2" 
                         Watermark="Введите текст для поиска"
